@@ -1,0 +1,40 @@
+{
+  "name": "kling-ai-deepseek-harness",
+  "version": "1.2.4",
+  "private": true,
+  "type": "module",
+  "description": "Generate images, video and audio with Kling AI in DeepSeek Harness.",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "app/*.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "skills/*/SKILL.md",
+    "skills/*/references/*.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-tool"
+      ],
+      "platform": "web"
+    },
+    "descriptionZh": "在 DeepSeek Harness 中使用可灵 AI 生成图片、视频和音频。"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  }
+}
